@@ -88,10 +88,7 @@ def _run_training():
         return
     
     loader = NIDDDataLoader(data_path)
-    # Test with 10,000 samples to check for any problems
-    test_sample_size = 10000
-    print(f"📊 Using TEST dataset ({test_sample_size:,} samples) for quick validation")
-    df = loader.load_data(n_samples=test_sample_size)  # Load 10k samples for testing
+    df = loader.load_data()  # Load 10k samples for testing
     print(f"✓ Data loaded: {df.shape}")
     
     X, y = loader.get_features_labels()
